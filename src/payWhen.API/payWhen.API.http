@@ -1,0 +1,6 @@
+@payWhen.API_HostAddress = http://localhost:5129
+
+GET {{payWhen.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/payWhen.API/payWhen.API.csproj" />
+    <Project Path="src/payWhen.Mobile/payWhen.Mobile.csproj" />
+    <Project Path="src/payWhen.Shared/payWhen.Shared.csproj" />
+    <Project Path="src/payWhen.Web/payWhen.Web.csproj" />
+  </Folder>
+</Solution>
