@@ -2484,6 +2484,16 @@
             "related": ".aar;.pdb;.xml"
           }
         }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        }
       }
     },
     "net10.0-android36.0/android-arm64": {
@@ -4968,6 +4978,16 @@
           "lib/net10.0-android36.0/Xamarin.KotlinX.Serialization.Core.Jvm.dll": {
             "related": ".aar;.pdb;.xml"
           }
+        }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
         }
       }
     },
@@ -7454,6 +7474,16 @@
             "related": ".aar;.pdb;.xml"
           }
         }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        }
       }
     },
     "net10.0-android36.0/iossimulator-arm64": {
@@ -9938,6 +9968,16 @@
           "lib/net10.0-android36.0/Xamarin.KotlinX.Serialization.Core.Jvm.dll": {
             "related": ".aar;.pdb;.xml"
           }
+        }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
         }
       }
     },
@@ -12424,6 +12464,16 @@
             "related": ".aar;.pdb;.xml"
           }
         }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        }
       }
     },
     "net10.0-ios26.5": {
@@ -12888,6 +12938,16 @@
         "type": "package",
         "build": {
           "build/Microsoft.NET.ILLink.Tasks.props": {}
+        }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
         }
       }
     },
@@ -13354,6 +13414,16 @@
         "build": {
           "build/Microsoft.NET.ILLink.Tasks.props": {}
         }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        }
       }
     },
     "net10.0-ios26.5/android-x64": {
@@ -13818,6 +13888,16 @@
         "type": "package",
         "build": {
           "build/Microsoft.NET.ILLink.Tasks.props": {}
+        }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
         }
       }
     },
@@ -14284,6 +14364,16 @@
         "build": {
           "build/Microsoft.NET.ILLink.Tasks.props": {}
         }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        }
       }
     },
     "net10.0-ios26.5/maccatalyst-arm64": {
@@ -14748,6 +14838,16 @@
         "type": "package",
         "build": {
           "build/Microsoft.NET.ILLink.Tasks.props": {}
+        }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
         }
       }
     },
@@ -15214,6 +15314,16 @@
         "build": {
           "build/Microsoft.NET.ILLink.Tasks.props": {}
         }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        }
       }
     },
     "net10.0-maccatalyst26.5/android-arm64": {
@@ -15678,6 +15788,16 @@
         "type": "package",
         "build": {
           "build/Microsoft.NET.ILLink.Tasks.props": {}
+        }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
         }
       }
     },
@@ -16144,6 +16264,16 @@
         "build": {
           "build/Microsoft.NET.ILLink.Tasks.props": {}
         }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        }
       }
     },
     "net10.0-maccatalyst26.5/iossimulator-arm64": {
@@ -16609,6 +16739,16 @@
         "build": {
           "build/Microsoft.NET.ILLink.Tasks.props": {}
         }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        }
       }
     },
     "net10.0-maccatalyst26.5/maccatalyst-arm64": {
@@ -17073,6 +17213,16 @@
         "type": "package",
         "build": {
           "build/Microsoft.NET.ILLink.Tasks.props": {}
+        }
+      },
+      "payWhen.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/payWhen.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/payWhen.Shared.dll": {}
         }
       }
     }
@@ -20604,23 +20754,31 @@
         "xamarin.kotlinx.serialization.core.jvm.1.9.0.1.nupkg.sha512",
         "xamarin.kotlinx.serialization.core.jvm.nuspec"
       ]
+    },
+    "payWhen.Shared/1.0.0": {
+      "type": "project",
+      "path": "../payWhen.Shared/payWhen.Shared.csproj",
+      "msbuildProject": "../payWhen.Shared/payWhen.Shared.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0-android36.0": [
       "Microsoft.Extensions.Logging.Debug >= 10.0.0",
       "Microsoft.Maui.Controls >= 10.0.20",
-      "Microsoft.NET.ILLink.Tasks >= 10.0.7"
+      "Microsoft.NET.ILLink.Tasks >= 10.0.7",
+      "payWhen.Shared >= 1.0.0"
     ],
     "net10.0-ios26.5": [
       "Microsoft.Extensions.Logging.Debug >= 10.0.0",
       "Microsoft.Maui.Controls >= 10.0.20",
-      "Microsoft.NET.ILLink.Tasks >= 10.0.7"
+      "Microsoft.NET.ILLink.Tasks >= 10.0.7",
+      "payWhen.Shared >= 1.0.0"
     ],
     "net10.0-maccatalyst26.5": [
       "Microsoft.Extensions.Logging.Debug >= 10.0.0",
       "Microsoft.Maui.Controls >= 10.0.20",
-      "Microsoft.NET.ILLink.Tasks >= 10.0.7"
+      "Microsoft.NET.ILLink.Tasks >= 10.0.7",
+      "payWhen.Shared >= 1.0.0"
     ]
   },
   "packageFolders": {
@@ -20651,15 +20809,27 @@
       "frameworks": {
         "net10.0-android36.0": {
           "targetAlias": "net10.0-android",
-          "projectReferences": {}
+          "projectReferences": {
+            "/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/payWhen.Shared.csproj": {
+              "projectPath": "/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/payWhen.Shared.csproj"
+            }
+          }
         },
         "net10.0-ios26.5": {
           "targetAlias": "net10.0-ios",
-          "projectReferences": {}
+          "projectReferences": {
+            "/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/payWhen.Shared.csproj": {
+              "projectPath": "/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/payWhen.Shared.csproj"
+            }
+          }
         },
         "net10.0-maccatalyst26.5": {
           "targetAlias": "net10.0-maccatalyst",
-          "projectReferences": {}
+          "projectReferences": {
+            "/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/payWhen.Shared.csproj": {
+              "projectPath": "/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/payWhen.Shared.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

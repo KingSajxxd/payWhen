@@ -1,6 +1,28 @@
-﻿<Router AppAssembly="@typeof(App).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+﻿@using payWhen.Web.Services
+@using payWhen.Web.Layout
+@inject AuthService AuthService
+@inject NavigationManager Nav
+
+
+<MudThemeProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<Router AppAssembly="@typeof(App).Assembly">
     <Found Context="routeData">
-        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)"/>
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
         <FocusOnNavigate RouteData="@routeData" Selector="h1" />
     </Found>
+    <NotFound>
+        <p>Page not found.</p>
+    </NotFound>
 </Router>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        // Load token from localStorage on every app start
+        // So the HttpClient is always authenticated if user was previously logged in
+        await AuthService.InitializeAsync();
+    }
+}

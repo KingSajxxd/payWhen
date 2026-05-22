@@ -1,0 +1,99 @@
+@page "/dashboard"
+
+@inject GroupService GroupService
+@inject AuthService AuthService
+@inject NavigationManager Nav
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+@* @inject = dependency injection in Blazor *@
+@* Blazor sees "@inject GroupService GroupService" and automatically *@
+@* provides the GroupService we registered in Program.cs *@
+
+<MudText Typo="Typo.h5" GutterBottom="true">My Groups</MudText>
+
+<MudButton Variant="Variant.Filled"
+           Color="Color.Primary"
+           StartIcon="@Icons.Material.Filled.Add"
+           OnClick="OpenCreateGroup"
+           Class="mb-4">
+    New Group
+</MudButton>
+
+@* Show spinner while loading *@
+@if (_loading)
+{
+    <MudProgressLinear Indeterminate="true" />
+}
+else if (_groups.Count == 0)
+{
+    <MudAlert Severity="Severity.Info">
+        No groups yet. Create one to start splitting bills.
+    </MudAlert>
+}
+else
+{
+    <MudGrid>
+        @foreach (var group in _groups)
+        {
+            @* @onclick on a card — clicking the whole card navigates to group detail *@
+            <MudItem xs="12" sm="6">
+                <MudCard @onclick="() => GoToGroup(group.Id)" Style="cursor:pointer" Elevation="2">
+                    <MudCardContent>
+                        <MudText Typo="Typo.h6">@group.Name</MudText>
+                        @if (group.Description is not null)
+                        {
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">
+                                @group.Description
+                            </MudText>
+                        }
+                        <MudDivider Class="my-2" />
+                        <MudText Typo="Typo.body2">👥 @group.Members.Count members</MudText>
+                        <MudText Typo="Typo.body2">
+                            💰 Total: $@group.TotalExpenses.ToString("F2")
+                        </MudText>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+        }
+    </MudGrid>
+}
+
+@code {
+    private List<GroupDto> _groups = new();
+    private bool _loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Guard — redirect to login if not authenticated
+        if (!await AuthService.IsLoggedIn())
+        {
+            Nav.NavigateTo("/login");
+            return;
+        }
+        await LoadGroups();
+    }
+
+    private async Task LoadGroups()
+    {
+        _loading = true;
+        _groups = await GroupService.GetMyGroups();
+        _loading = false;
+    }
+
+    private void GoToGroup(Guid id) =>
+        Nav.NavigateTo($"/group/{id}");
+
+    private async Task OpenCreateGroup()
+    {
+        // DialogService shows a modal dialog
+        // We wait for it to close, then refresh the list
+        var dialog = await DialogService.ShowAsync<CreateGroupDialog>("New Group");
+        var result = await dialog.Result;
+
+        // result.Canceled = user hit Cancel
+        // if they actually created something, reload
+        if (!result!.Canceled)
+            await LoadGroups();
+    }
+}

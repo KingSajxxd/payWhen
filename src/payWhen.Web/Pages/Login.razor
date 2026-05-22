@@ -1,0 +1,126 @@
+@page "/login"
+@page "/"
+
+@* @page tells Blazor which URL shows this component *@
+@* A component can have multiple @page directives *@
+
+@inject AuthService AuthService
+@inject NavigationManager Nav
+@inject ISnackbar Snackbar
+
+<MudGrid Justify="Justify.Center" Style="margin-top:80px">
+    <MudItem xs="12" sm="6" md="4">
+
+        <MudText Typo="Typo.h4" Align="Align.Center" GutterBottom="true">
+            payWhen 💸
+        </MudText>
+        <MudText Typo="Typo.body2" Align="Align.Center" Class="mb-6" Color="Color.Secondary">
+            Split bills with friends. Settle up simply.
+        </MudText>
+
+        @* MudTabs = tabbed UI. Each MudTabPanel is one tab *@
+        <MudTabs Rounded="true" Centered="true">
+
+            <MudTabPanel Text="Login">
+                <MudPaper Class="pa-4 mt-4" Elevation="2">
+                    <MudTextField @bind-Value="_loginEmail"
+                                  Label="Email"
+                                  InputType="InputType.Email"
+                                  Class="mb-3" />
+                    @* @bind-Value = two-way binding *@
+                    @* When you type, _loginEmail updates. When _loginEmail changes, the field updates. *@
+
+                    <MudTextField @bind-Value="_loginPassword"
+                                  Label="Password"
+                                  InputType="InputType.Password"
+                                  Class="mb-4" />
+
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               FullWidth="true"
+                               OnClick="DoLogin"
+                               Disabled="_loading">
+                        @* Ternary inside markup — shows different text based on state *@
+                        @(_loading ? "Logging in..." : "Login")
+                    </MudButton>
+                </MudPaper>
+            </MudTabPanel>
+
+            <MudTabPanel Text="Register">
+                <MudPaper Class="pa-4 mt-4" Elevation="2">
+                    <MudTextField @bind-Value="_regName"
+                                  Label="Name"
+                                  Class="mb-3" />
+                    <MudTextField @bind-Value="_regEmail"
+                                  Label="Email"
+                                  InputType="InputType.Email"
+                                  Class="mb-3" />
+                    <MudTextField @bind-Value="_regPassword"
+                                  Label="Password"
+                                  InputType="InputType.Password"
+                                  Class="mb-4" />
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               FullWidth="true"
+                               OnClick="DoRegister"
+                               Disabled="_loading">
+                        @(_loading ? "Creating account..." : "Create account")
+                    </MudButton>
+                </MudPaper>
+            </MudTabPanel>
+
+        </MudTabs>
+    </MudItem>
+</MudGrid>
+
+@code {
+    @* These are the component's private fields — like variables for this page *@
+    private string _loginEmail = "", _loginPassword = "";
+    private string _regName = "", _regEmail = "", _regPassword = "";
+    private bool _loading;  // disables the button while waiting for API
+
+    protected override async Task OnInitializedAsync()
+    {
+        @* This runs when the page first loads *@
+        @* If already logged in, skip login page and go straight to dashboard *@
+        if (await AuthService.IsLoggedIn())
+            Nav.NavigateTo("/dashboard");
+    }
+
+    private async Task DoLogin()
+    {
+        _loading = true;
+
+        var result = await AuthService.Login(new LoginRequest
+        {
+            Email    = _loginEmail,
+            Password = _loginPassword
+        });
+
+        if (result is not null)
+            Nav.NavigateTo("/dashboard");  // success — go to dashboard
+        else
+            Snackbar.Add("Invalid email or password", Severity.Error);  // show error toast
+
+        _loading = false;
+    }
+
+    private async Task DoRegister()
+    {
+        _loading = true;
+
+        var result = await AuthService.Register(new RegisterRequest
+        {
+            Name     = _regName,
+            Email    = _regEmail,
+            Password = _regPassword
+        });
+
+        if (result is not null)
+            Nav.NavigateTo("/dashboard");
+        else
+            Snackbar.Add("Registration failed. Email may already exist.", Severity.Error);
+
+        _loading = false;
+    }
+}

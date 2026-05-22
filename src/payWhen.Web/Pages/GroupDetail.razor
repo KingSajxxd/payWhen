@@ -1,0 +1,245 @@
+@page "/group/{GroupId:guid}"
+
+@* {GroupId:guid} = route parameter *@
+@* When you go to /group/some-guid, Blazor puts that guid into GroupId below *@
+
+@inject GroupService GroupService
+@inject ExpenseService ExpenseService
+@inject AuthService AuthService
+@inject NavigationManager Nav
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+@if (_group is null)
+{
+    <MudProgressLinear Indeterminate="true" />
+}
+else
+{
+    <MudButton StartIcon="@Icons.Material.Filled.ArrowBack"
+               OnClick='() => Nav.NavigateTo("/dashboard")'
+               Class="mb-3">
+        Back
+    </MudButton>
+
+    <MudText Typo="Typo.h5" GutterBottom="true">@_group.Name</MudText>
+
+    <MudTabs Rounded="true" Class="mb-4">
+
+        <!-- TAB 1: Expenses list -->
+        <MudTabPanel Text="Expenses">
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       OnClick="OpenAddExpense"
+                       Class="my-3">
+                Add Expense
+            </MudButton>
+
+            @if (_expenses.Count == 0)
+            {
+                <MudAlert Severity="Severity.Info">No expenses yet.</MudAlert>
+            }
+
+            @foreach (var expense in _expenses)
+            {
+                <MudPaper Class="pa-3 mb-2" Elevation="1">
+                    <MudGrid Justify="Justify.FlexStart">
+                        <MudItem xs="8">
+                            <MudText Typo="Typo.body1" Style="font-weight:500">
+                                @expense.Title
+                            </MudText>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">
+                                Paid by @expense.PaidByUserName •
+                                @expense.CreatedAt.ToLocalTime().ToString("MMM d")
+                            </MudText>
+                        </MudItem>
+                        <MudItem xs="4" Style="text-align:right">
+                            <MudText Typo="Typo.h6" Color="Color.Primary">
+                                $@expense.Amount.ToString("F2")
+                            </MudText>
+                        </MudItem>
+                    </MudGrid>
+
+                    <MudDivider Class="my-2" />
+
+                    @* Show each person's share of this expense *@
+                    @foreach (var split in expense.Splits)
+                    {
+                        <MudGrid Justify="Justify.FlexStart">
+                            <MudItem xs="7">
+                                <MudText Typo="Typo.body2">@split.UserName</MudText>
+                            </MudItem>
+                            <MudItem xs="5" Style="text-align:right">
+                                @* Color changes based on whether they've paid their share *@
+                                <MudChip T="string"
+                                         Color="@(split.IsSettled ? Color.Success : Color.Warning)"
+                                         Size="Size.Small">
+                                    $@split.Amount.ToString("F2")
+                                    @(split.IsSettled ? " ✓" : " owing")
+                                </MudChip>
+                            </MudItem>
+                        </MudGrid>
+                    }
+                </MudPaper>
+            }
+        </MudTabPanel>
+
+        <!-- TAB 2: Who owes what -->
+        <MudTabPanel Text="Balances">
+            @foreach (var member in _balances)
+            {
+                <MudPaper Class="pa-3 mb-2" Elevation="1">
+                    <MudGrid Justify="Justify.FlexStart">
+                        <MudItem xs="8">
+                            <MudText Typo="Typo.body1">@member.Name</MudText>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">
+                                @member.Email
+                            </MudText>
+                        </MudItem>
+                        <MudItem xs="4" Style="text-align:right">
+                            @* Positive = green (owed money), Negative = red (owes money) *@
+                            <MudText Typo="Typo.h6"
+                                     Color="@(member.Balance >= 0 ? Color.Success : Color.Error)">
+                                @(member.Balance >= 0 ? "+" : "")$@Math.Abs(member.Balance).ToString("F2")
+                            </MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">
+                                @(member.Balance > 0 ? "owed to them"
+                                  : member.Balance < 0 ? "they owe"
+                                  : "all settled")
+                            </MudText>
+                        </MudItem>
+                    </MudGrid>
+                </MudPaper>
+            }
+
+            <MudDivider Class="my-3" />
+            <MudText Typo="Typo.subtitle2" Class="mb-2">Invite someone</MudText>
+            <MudGrid>
+                <MudItem xs="8">
+                    <MudTextField @bind-Value="_newMemberEmail"
+                                  Label="Their email address"
+                                  Variant="Variant.Outlined"
+                                  Dense="true" />
+                </MudItem>
+                <MudItem xs="4">
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               OnClick="AddMember"
+                               FullWidth="true">
+                        Invite
+                    </MudButton>
+                </MudItem>
+            </MudGrid>
+        </MudTabPanel>
+
+        <!-- TAB 3: How to settle up -->
+        <MudTabPanel Text="Settle Up">
+            @if (_settlements.Count == 0)
+            {
+                <MudAlert Severity="Severity.Success" Class="mt-3">
+                    All settled up! 🎉
+                </MudAlert>
+            }
+            else
+            {
+                <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mt-3 mb-2">
+                    Fewest transactions to clear all debts:
+                </MudText>
+
+                @foreach (var s in _settlements)
+                {
+                    <MudPaper Class="pa-3 mb-2" Elevation="1">
+                        <MudGrid Justify="Justify.FlexStart">
+                            <MudItem xs="9">
+                                <MudText Typo="Typo.body1">
+                                    <strong>@s.FromUserName</strong>
+                                    pays
+                                    <strong>@s.ToUserName</strong>
+                                </MudText>
+                            </MudItem>
+                            <MudItem xs="3" Style="text-align:right">
+                                <MudText Typo="Typo.h6" Color="Color.Primary">
+                                    $@s.Amount.ToString("F2")
+                                </MudText>
+                            </MudItem>
+                        </MudGrid>
+                    </MudPaper>
+                }
+            }
+        </MudTabPanel>
+
+    </MudTabs>
+}
+
+@code {
+    // [Parameter] = this value comes from the URL
+    // /group/some-guid → GroupId = that guid
+    [Parameter] public Guid GroupId { get; set; }
+
+    private GroupDto? _group;
+    private List<ExpenseDto> _expenses = new();
+    private List<MemberDto> _balances = new();
+    private List<SettlementDto> _settlements = new();
+    private string _newMemberEmail = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!await AuthService.IsLoggedIn())
+        {
+            Nav.NavigateTo("/login");
+            return;
+        }
+        await LoadAll();
+    }
+
+    private async Task LoadAll()
+    {
+        // Task.WhenAll = run all four requests at the same time
+        // Much faster than awaiting them one by one
+        var groupsTask      = GroupService.GetMyGroups();
+        var expensesTask    = ExpenseService.GetExpenses(GroupId);
+        var balancesTask    = GroupService.GetBalances(GroupId);
+        var settlementsTask = GroupService.GetSettlements(GroupId);
+
+        await Task.WhenAll(groupsTask, expensesTask, balancesTask, settlementsTask);
+
+        _group       = groupsTask.Result.FirstOrDefault(g => g.Id == GroupId);
+        _expenses    = expensesTask.Result;
+        _balances    = balancesTask.Result;
+        _settlements = settlementsTask.Result;
+    }
+
+    private async Task OpenAddExpense()
+    {
+        // Pass data INTO the dialog using DialogParameters
+        var parameters = new DialogParameters
+        {
+            { "GroupId", GroupId },
+            { "Members", _balances }  // so the dialog knows who's in the group
+        };
+
+        var dialog = await DialogService.ShowAsync<AddExpenseDialog>("Add Expense", parameters);
+        var result = await dialog.Result;
+
+        if (!result!.Canceled)
+            await LoadAll();  // refresh everything after adding
+    }
+
+    private async Task AddMember()
+    {
+        if (string.IsNullOrWhiteSpace(_newMemberEmail)) return;
+
+        var ok = await GroupService.AddMember(GroupId, _newMemberEmail);
+        if (ok)
+        {
+            Snackbar.Add("Member added!", Severity.Success);
+            _newMemberEmail = "";
+            await LoadAll();
+        }
+        else
+        {
+            Snackbar.Add("No user found with that email.", Severity.Error);
+        }
+    }
+}

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "jA20nLbuqF4=",
+  "dgSpecHash": "4d3hS4K7xTs=",
   "success": true,
   "projectFilePath": "/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Web/payWhen.Web.csproj",
   "expectedPackageFiles": [
@@ -26,6 +26,8 @@
     "/Users/sajjad/.nuget/packages/microsoft.extensions.fileproviders.abstractions/10.0.7/microsoft.extensions.fileproviders.abstractions.10.0.7.nupkg.sha512",
     "/Users/sajjad/.nuget/packages/microsoft.extensions.fileproviders.physical/10.0.7/microsoft.extensions.fileproviders.physical.10.0.7.nupkg.sha512",
     "/Users/sajjad/.nuget/packages/microsoft.extensions.filesystemglobbing/10.0.7/microsoft.extensions.filesystemglobbing.10.0.7.nupkg.sha512",
+    "/Users/sajjad/.nuget/packages/microsoft.extensions.localization/10.0.1/microsoft.extensions.localization.10.0.1.nupkg.sha512",
+    "/Users/sajjad/.nuget/packages/microsoft.extensions.localization.abstractions/10.0.1/microsoft.extensions.localization.abstractions.10.0.1.nupkg.sha512",
     "/Users/sajjad/.nuget/packages/microsoft.extensions.logging/10.0.7/microsoft.extensions.logging.10.0.7.nupkg.sha512",
     "/Users/sajjad/.nuget/packages/microsoft.extensions.logging.abstractions/10.0.7/microsoft.extensions.logging.abstractions.10.0.7.nupkg.sha512",
     "/Users/sajjad/.nuget/packages/microsoft.extensions.options/10.0.7/microsoft.extensions.options.10.0.7.nupkg.sha512",
@@ -36,6 +38,7 @@
     "/Users/sajjad/.nuget/packages/microsoft.jsinterop.webassembly/10.0.7/microsoft.jsinterop.webassembly.10.0.7.nupkg.sha512",
     "/Users/sajjad/.nuget/packages/microsoft.net.illink.tasks/10.0.7/microsoft.net.illink.tasks.10.0.7.nupkg.sha512",
     "/Users/sajjad/.nuget/packages/microsoft.net.sdk.webassembly.pack/10.0.8/microsoft.net.sdk.webassembly.pack.10.0.8.nupkg.sha512",
+    "/Users/sajjad/.nuget/packages/mudblazor/9.4.0/mudblazor.9.4.0.nupkg.sha512",
     "/Users/sajjad/.nuget/packages/microsoft.netcore.app.ref/10.0.8/microsoft.netcore.app.ref.10.0.8.nupkg.sha512",
     "/Users/sajjad/.nuget/packages/microsoft.netcore.app.runtime.mono.browser-wasm/10.0.8/microsoft.netcore.app.runtime.mono.browser-wasm.10.0.8.nupkg.sha512"
   ],

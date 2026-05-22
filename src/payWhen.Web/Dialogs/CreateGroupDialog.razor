@@ -1,0 +1,62 @@
+@* This is a dialog component — it's not a page (no @page directive) *@
+@* It's shown programmatically via IDialogService *@
+
+@inject GroupService GroupService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>Create a new group</TitleContent>
+    <DialogContent>
+        <MudTextField @bind-Value="_name"
+                      Label="Group name"
+                      Placeholder="e.g. Bali Trip, Flat expenses"
+                      Class="mb-3" />
+        <MudTextField @bind-Value="_description"
+                      Label="Description (optional)" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   OnClick="Create"
+                   Disabled="_loading">
+            Create
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    // [CascadingParameter] = MudBlazor injects this automatically
+    // It's how we close the dialog (Cancel or Close)
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = null!;
+
+    private string _name = "", _description = "";
+    private bool _loading;
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Create()
+    {
+        if (string.IsNullOrWhiteSpace(_name)) return;
+
+        _loading = true;
+
+        var result = await GroupService.CreateGroup(new CreateGroupRequest
+        {
+            Name        = _name,
+            Description = string.IsNullOrWhiteSpace(_description) ? null : _description
+        });
+
+        if (result is not null)
+        {
+            Snackbar.Add("Group created!", Severity.Success);
+            MudDialog.Close();  // Close() = success, Cancel() = cancelled
+        }
+        else
+        {
+            Snackbar.Add("Failed to create group.", Severity.Error);
+        }
+
+        _loading = false;
+    }
+}

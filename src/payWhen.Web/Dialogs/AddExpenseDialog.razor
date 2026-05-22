@@ -1,0 +1,120 @@
+@inject ExpenseService ExpenseService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>Add an expense</TitleContent>
+    <DialogContent>
+
+        <MudTextField @bind-Value="_title"
+                      Label="What was it for?"
+                      Placeholder="e.g. Dinner, Taxi, Hotel"
+                      Class="mb-3" />
+
+        <MudNumericField @bind-Value="_amount"
+                         Label="Total amount ($)"
+                         Min="0.01m"
+                         Format="F2"
+                         Class="mb-3" />
+
+        <MudSelect @bind-Value="_splitType" Label="How to split?" Class="mb-3">
+            <MudSelectItem Value="SplitType.Equal">Split equally</MudSelectItem>
+            <MudSelectItem Value="SplitType.Custom">Custom amounts</MudSelectItem>
+        </MudSelect>
+
+        @* Only show custom fields when Custom split is selected *@
+        @if (_splitType == SplitType.Custom)
+        {
+            <MudText Typo="Typo.subtitle2" Class="mb-2">
+                Enter each person's share:
+            </MudText>
+            @foreach (var member in Members)
+            {
+                <MudGrid Justify="Justify.FlexStart" Class="mb-1">
+                    <MudItem xs="6">
+                        <MudText Typo="Typo.body2">@member.Name</MudText>
+                    </MudItem>
+                    <MudItem xs="6">
+                        <MudNumericField T="decimal"
+                                         Value="_customAmounts[member.UserId]"
+                                         ValueChanged="v => _customAmounts[member.UserId] = v"
+                                         Label="Amount ($)"
+                                         Min="0m"
+                                         Format="F2" />
+                    </MudItem>
+                </MudGrid>
+            }
+        }
+
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   OnClick="Submit"
+                   Disabled="_loading">
+            Add expense
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = null!;
+
+    // These come from the parent page via DialogParameters
+    [Parameter] public Guid GroupId { get; set; }
+    [Parameter] public List<MemberDto> Members { get; set; } = new();
+
+    private string _title = "";
+    private decimal _amount = 0;
+    private SplitType _splitType = SplitType.Equal;
+    private Dictionary<Guid, decimal> _customAmounts = new();
+    private bool _loading;
+
+    protected override void OnInitialized()
+    {
+        // Pre-fill custom amounts dict with 0 for each member
+        foreach (var m in Members)
+            _customAmounts[m.UserId] = 0;
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        if (string.IsNullOrWhiteSpace(_title) || _amount <= 0) return;
+
+        _loading = true;
+
+        var request = new CreateExpenseRequest
+        {
+            Title     = _title,
+            Amount    = _amount,
+            GroupId   = GroupId,
+            SplitType = _splitType,
+            // Only include custom splits when needed
+            CustomSplits = _splitType == SplitType.Custom
+                ? _customAmounts
+                    .Select(kvp => new CustomSplitEntry
+                    {
+                        UserId = kvp.Key,
+                        Amount = kvp.Value
+                    })
+                    .ToList()
+                : new()
+        };
+
+        var result = await ExpenseService.CreateExpense(request);
+
+        if (result is not null)
+        {
+            Snackbar.Add("Expense added!", Severity.Success);
+            MudDialog.Close();
+        }
+        else
+        {
+            Snackbar.Add("Failed to add expense.", Severity.Error);
+        }
+
+        _loading = false;
+    }
+}

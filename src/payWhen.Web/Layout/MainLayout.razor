@@ -1,16 +1,41 @@
 ﻿@inherits LayoutComponentBase
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
+@inject AuthService AuthService
+@inject NavigationManager Nav
 
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>
+<MudLayout>
+    <!-- Top navigation bar -->
+    <MudAppBar Elevation="1" Color="Color.Primary">
+        <MudText Typo="Typo.h6" Style="font-weight:600">payWhen</MudText>
+        <MudSpacer />
+        @if (_loggedIn)
+        {
+            <MudButton Color="Color.Inherit" OnClick="Logout">Logout</MudButton>
+        }
+    </MudAppBar>
 
-        <article class="content px-4">
+    <!-- Everything below the top bar -->
+    <MudMainContent Style="padding-top:64px">
+        <MudContainer MaxWidth="MaxWidth.Medium" Class="pa-4">
             @Body
-        </article>
-    </main>
-</div>
+            <!-- @Body is where the current page renders -->
+            <!-- When you go to /dashboard, Dashboard.razor renders here -->
+        </MudContainer>
+    </MudMainContent>
+</MudLayout>
+
+@code {
+    private bool _loggedIn;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Check if user has a token saved in browser
+        _loggedIn = await AuthService.IsLoggedIn();
+    }
+
+    private async Task Logout()
+    {
+        await AuthService.Logout();
+        // forceLoad:true = full page refresh — clears all in-memory state
+        Nav.NavigateTo("/login", forceLoad: true);
+    }
+}

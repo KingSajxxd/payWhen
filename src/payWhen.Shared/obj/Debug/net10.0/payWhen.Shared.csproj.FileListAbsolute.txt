@@ -1,0 +1,12 @@
+/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/bin/Debug/net10.0/payWhen.Shared.deps.json
+/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/bin/Debug/net10.0/payWhen.Shared.dll
+/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/bin/Debug/net10.0/payWhen.Shared.pdb
+/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/obj/Debug/net10.0/payWhen.Shared.GeneratedMSBuildEditorConfig.editorconfig
+/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/obj/Debug/net10.0/payWhen.Shared.AssemblyInfoInputs.cache
+/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/obj/Debug/net10.0/payWhen.Shared.AssemblyInfo.cs
+/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/obj/Debug/net10.0/payWhen.Shared.csproj.CoreCompileInputs.cache
+/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/obj/Debug/net10.0/payWhen.Shared.sourcelink.json
+/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/obj/Debug/net10.0/payWhen.Shared.dll
+/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/obj/Debug/net10.0/refint/payWhen.Shared.dll
+/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/obj/Debug/net10.0/payWhen.Shared.pdb
+/Users/sajjad/Documents/Projects/payWhen/src/payWhen.Shared/obj/Debug/net10.0/ref/payWhen.Shared.dll
